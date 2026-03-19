@@ -138,25 +138,29 @@
             animation: slideIn 0.8s ease forwards;
         }
 
-        .timeline-item:nth-child(even) {
+        .timeline > .timeline-item:nth-child(even) {
             flex-direction: row-reverse;
             transform: translateX(50px);
         }
 
-        .timeline-item:nth-child(even) .timeline-content { text-align: right; }
+        .timeline > .timeline-item:nth-child(even) .timeline-content { text-align: right; }
 
-        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
-        .timeline-item:nth-child(2) { animation-delay: 0.3s; }
-        .timeline-item:nth-child(3) { animation-delay: 0.5s; }
-        .timeline-item:nth-child(4) { animation-delay: 0.7s; }
-        .timeline-item:nth-child(5) { animation-delay: 0.9s; }
-        .timeline-item:nth-child(6) { animation-delay: 1.1s; }
+        .timeline > .timeline-item:nth-child(2) { animation-delay: 0.05s; }
+        .timeline > .timeline-item:nth-child(3) { animation-delay: 0.12s; }
+        .timeline > .timeline-item:nth-child(4) { animation-delay: 0.19s; }
+        .timeline > .timeline-item:nth-child(5) { animation-delay: 0.26s; }
+        .timeline > .timeline-item:nth-child(6) { animation-delay: 0.33s; }
+        .timeline > .timeline-item:nth-child(7) { animation-delay: 0.4s; }
+        .timeline > .timeline-item:nth-child(8) { animation-delay: 0.47s; }
+        .timeline > .timeline-item:nth-child(9) { animation-delay: 0.54s; }
+        .timeline > .timeline-item:nth-child(10) { animation-delay: 0.61s; }
+        .timeline > .timeline-item:nth-child(11) { animation-delay: 0.68s; }
+        .timeline > .timeline-item:nth-child(12) { animation-delay: 0.75s; }
+        .timeline > .timeline-item:nth-child(13) { animation-delay: 0.82s; }
 
         @keyframes slideIn {
             to { opacity: 1; transform: translateX(0); }
         }
-
-        .timeline-item:nth-child(even) { animation-name: slideIn; }
 
         .timeline-photo {
             flex: 0 0 280px;
@@ -165,6 +169,7 @@
             overflow: hidden;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             transition: transform 0.4s ease;
+            cursor: pointer;
         }
 
         .timeline-photo:hover {
@@ -197,38 +202,6 @@
             color: rgba(255,255,255,0.95);
             font-size: 1rem;
             line-height: 1.6;
-        }
-
-        .photo-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-        }
-
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .grid-item {
-            aspect-ratio: 1;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            transition: all 0.4s ease;
-            cursor: pointer;
-        }
-
-        .grid-item:hover {
-            transform: scale(1.05);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-        }
-
-        .grid-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
         }
 
         .ending {
@@ -266,16 +239,189 @@
         }
 
         @media (max-width: 768px) {
-            .timeline-item, .timeline-item:nth-child(even) {
+            .timeline > .timeline-item, .timeline > .timeline-item:nth-child(even) {
                 flex-direction: column;
                 align-items: center;
             }
             .timeline-content { text-align: center !important; }
             .timeline-photo { flex: none; width: 100%; max-width: 280px; }
         }
+
+        .bgm-btn {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            z-index: 10050;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.65rem 1rem;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .bgm-btn:hover {
+            background: rgba(255, 255, 255, 0.32);
+            transform: scale(1.03);
+        }
+
+        .bgm-btn:active { transform: scale(0.98); }
+
+        .bgm-btn.playing { background: rgba(255, 154, 158, 0.45); }
+
+        .video-btn {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 1.25rem;
+            z-index: 10050;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.65rem 1rem;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .video-btn:hover {
+            background: rgba(255, 255, 255, 0.32);
+            transform: scale(1.03);
+        }
+
+        .video-btn:active { transform: scale(0.98); }
+
+        .video-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .music-credit {
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            line-height: 1.5;
+            opacity: 0.75;
+            max-width: 26rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .music-credit a {
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .extra {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4.2rem 1.2rem 3rem;
+        }
+
+        .extra-title {
+            margin-bottom: 2.5rem;
+        }
+
+        .extra-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem 1.75rem;
+            padding: 0 0.15rem;
+        }
+
+        @media (min-width: 560px) {
+            .extra-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2.6rem 1.55rem;
+            }
+        }
+
+        .extra-tile {
+            aspect-ratio: 1 / 1;
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0;
+            --tilt: 0deg;
+            transform: translateY(14px) scale(0.98) rotate(var(--tilt));
+            animation: extraPop 0.65s ease forwards;
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .extra-tile:hover {
+            transform: translateY(-7px) rotate(calc(var(--tilt) - 0.5deg)) scale(1.04);
+            box-shadow: 0 22px 70px rgba(0,0,0,0.35);
+        }
+
+        .extra-tile:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45), 0 22px 70px rgba(0,0,0,0.35);
+        }
+
+        .extra-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes extraPop {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(var(--tilt));
+            }
+        }
+
+        .extra-hint {
+            text-align: center;
+            color: rgba(255,255,255,0.95);
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        @media (min-width: 900px) {
+            .extra-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2.9rem 2.05rem;
+            }
+        }
+
+        /* 让每张照片带一点点固定倾斜，更可爱更灵动 */
+        .extra-tile:nth-child(4n+1) { --tilt: -6.2deg; }
+        .extra-tile:nth-child(4n+3) { --tilt: 6.2deg; }
     </style>
 </head>
 <body>
+    <audio id="bgm" src="music/bgm.mp3" loop preload="metadata"></audio>
+    <button type="button" class="bgm-btn" id="bgmBtn" aria-pressed="false" title="背景音乐：Monkeys Spinning Monkeys（短视频常见轻快风格）">
+        <span id="bgmIcon">🎵</span><span id="bgmLabel">音乐</span>
+    </button>
+
+    <button type="button" class="video-btn" id="videoBtn" aria-disabled="false" title="一键成片：自动从上到下滚动（适合录屏）">
+        <span>🎬</span><span>一键成片</span>
+    </button>
+
     <div class="confetti" id="confetti"></div>
 
     <section class="hero">
@@ -289,69 +435,133 @@
     </section>
 
     <section class="timeline">
-        <h2 class="section-title">成长时光线</h2>
+        <h2 class="section-title">成长时光线 · 十二个月</h2>
 
         <div class="timeline-item">
-            <div class="timeline-photo">
-                <img src="photos/month1.jpg" alt="满月" onerror="this.src='https://placehold.co/400x400/ff9a9e/white?text=满月'">
+            <div class="timeline-photo" onclick="openModal(this)">
+                <img src="photos/month1.JPG" alt="第1个月" onerror="this.src='https://placehold.co/400x400/ff9a9e/white?text=第1月'">
             </div>
             <div class="timeline-content">
-                <div class="timeline-month">满月 👶</div>
-                <p class="timeline-desc">小小的你，第一次对着我们微笑</p>
+                <div class="timeline-month">第 1 个月 👶</div>
+                <p class="timeline-desc">新生儿期，小小的你来到我们身边</p>
             </div>
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-photo">
-                <img src="photos/month3.jpg" alt="百天" onerror="this.src='https://placehold.co/400x400/fecfef/white?text=百天'">
+            <div class="timeline-photo" onclick="openModal(this)">
+                <img src="photos/month2.jpg" alt="第2个月" onerror="this.src='https://placehold.co/400x400/fecfef/white?text=第2月'">
             </div>
             <div class="timeline-content">
-                <div class="timeline-month">百天 🎉</div>
-                <p class="timeline-desc">开始咿咿呀呀，探索这个世界</p>
+                <div class="timeline-month">第 2 个月</div>
+                <p class="timeline-desc">一天天长大，表情越来越丰富</p>
             </div>
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-photo">
-                <img src="photos/month6.jpg" alt="半岁" onerror="this.src='https://placehold.co/400x400/ffecd2/white?text=半岁'">
+            <div class="timeline-photo" onclick="openModal(this)">
+                <img src="photos/month3.JPG" alt="第3个月" onerror="this.src='https://placehold.co/400x400/ffecd2/white?text=第3月'">
             </div>
             <div class="timeline-content">
-                <div class="timeline-month">半岁 🍼</div>
-                <p class="timeline-desc">会坐啦！每一天都有新进步</p>
+                <div class="timeline-month">第 3 个月 🎉</div>
+                <p class="timeline-desc">百天前后，开始咿呀学语</p>
             </div>
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-photo">
-                <img src="photos/month9.jpg" alt="9个月" onerror="this.src='https://placehold.co/400x400/95e1d3/white?text=9个月'">
+            <div class="timeline-photo" onclick="openModal(this)">
+                <img src="photos/month4.jpg" alt="第4个月" onerror="this.src='https://placehold.co/400x400/95e1d3/white?text=第4月'">
             </div>
             <div class="timeline-content">
-                <div class="timeline-month">9个月 🐣</div>
-                <p class="timeline-desc">扶着东西站起来，离独立行走又近了一步</p>
+                <div class="timeline-month">第 4 个月</div>
+                <p class="timeline-desc">对世界充满好奇，互动越来越多</p>
             </div>
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-photo">
-                <img src="photos/month12.jpg" alt="周岁" onerror="this.src='https://placehold.co/400x400/f38181/white?text=周岁'">
+            <div class="timeline-photo" onclick="openModal(this)">
+                <img src="photos/month5.jpg" alt="第5个月" onerror="this.src='https://placehold.co/400x400/f38181/white?text=第5月'">
             </div>
             <div class="timeline-content">
-                <div class="timeline-month">一岁啦！🎂</div>
-                <p class="timeline-desc">365天，感谢你来到我们身边</p>
+                <div class="timeline-month">第 5 个月</div>
+                <p class="timeline-desc">身体更有力气，翻身指日可待</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-photo" onclick="openModal(this)">
+                <img src="photos/month6.jpg" alt="第6个月" onerror="this.src='https://placehold.co/400x400/667eea/white?text=第6月'">
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-month">第 6 个月 🍼</div>
+                <p class="timeline-desc">半岁啦，会坐会笑，每天都有新进步</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-photo" onclick="openModal(this)">
+                <img src="photos/month7.jpg" alt="第7个月" onerror="this.src='https://placehold.co/400x400/764ba2/white?text=第7月'">
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-month">第 7 个月</div>
+                <p class="timeline-desc">坐得更稳，小手总想抓一切</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-photo" onclick="openModal(this)">
+                <img src="photos/month8.jpg" alt="第8个月" onerror="this.src='https://placehold.co/400x400/f093fb/white?text=第8月'">
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-month">第 8 个月</div>
+                <p class="timeline-desc">辅食与探索，味觉新世界</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-photo" onclick="openModal(this)">
+                <img src="photos/month9.jpg" alt="第9个月" onerror="this.src='https://placehold.co/400x400/f5576c/white?text=第9月'">
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-month">第 9 个月 🐣</div>
+                <p class="timeline-desc">爬来爬去，活动范围越来越大</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-photo" onclick="openModal(this)">
+                <img src="photos/month10.jpg" alt="第10个月" onerror="this.src='https://placehold.co/400x400/ffecd2/white?text=第10月'">
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-month">第 10 个月</div>
+                <p class="timeline-desc">扶站、模仿，学说话的小萌芽</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-photo" onclick="openModal(this)">
+                <img src="photos/month11.jpg" alt="第11个月" onerror="this.src='https://placehold.co/400x400/ffeaa7/white?text=第11月'">
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-month">第 11 个月</div>
+                <p class="timeline-desc">跌跌撞撞学走路，勇气满满</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-photo" onclick="openModal(this)">
+                <img src="photos/month12.jpg" alt="第12个月" onerror="this.src='https://placehold.co/400x400/ff6b6b/white?text=周岁'">
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-month">第 12 个月 🎂</div>
+                <p class="timeline-desc">一岁啦！365 天，感谢你来到我们身边</p>
             </div>
         </div>
     </section>
 
-    <section class="photo-grid">
-        <h2 class="section-title">更多美好瞬间</h2>
-        <div class="grid-container">
-            <div class="grid-item" onclick="openModal(this)"><img src="photos/extra1.jpg" alt="瞬间1" onerror="this.src='https://placehold.co/400x400/667eea/white?text=♥'"></div>
-            <div class="grid-item" onclick="openModal(this)"><img src="photos/extra2.jpg" alt="瞬间2" onerror="this.src='https://placehold.co/400x400/764ba2/white?text=♥'"></div>
-            <div class="grid-item" onclick="openModal(this)"><img src="photos/extra3.jpg" alt="瞬间3" onerror="this.src='https://placehold.co/400x400/f093fb/white?text=♥'"></div>
-            <div class="grid-item" onclick="openModal(this)"><img src="photos/extra4.jpg" alt="瞬间4" onerror="this.src='https://placehold.co/400x400/f5576c/white?text=♥'"></div>
-            <div class="grid-item" onclick="openModal(this)"><img src="photos/extra5.jpg" alt="瞬间5" onerror="this.src='https://placehold.co/400x400/ffecd2/white?text=♥'"></div>
-            <div class="grid-item" onclick="openModal(this)"><img src="photos/extra6.jpg" alt="瞬间6" onerror="this.src='https://placehold.co/400x400/ffeaa7/white?text=♥'"></div>
-        </div>
+    <section class="extra">
+        <h2 class="section-title extra-title">精彩瞬间</h2>
+        <div class="extra-grid" id="extraGrid" aria-label="精彩瞬间照片列表"></div>
+        <div class="extra-hint">点击照片放大观看</div>
     </section>
 
     <section class="ending">
@@ -385,7 +595,7 @@
 
         function openModal(el) {
             const img = el.querySelector('img');
-            if (img && !img.src.includes('placehold')) {
+            if (img) {
                 document.getElementById('modalImg').src = img.src;
                 document.getElementById('modal').classList.add('active');
             }
@@ -395,7 +605,151 @@
             document.getElementById('modal').classList.remove('active');
         }
 
+        function initExtraGallery() {
+            const grid = document.getElementById('extraGrid');
+            if (!grid) return;
+
+            const total = 49; // extra-1.jpg ~ extra-49.jpg
+            for (let i = 1; i <= total; i++) {
+                const item = document.createElement('div');
+                item.className = 'extra-tile';
+                item.style.animationDelay = `${i * 35}ms`;
+                item.setAttribute('role', 'button');
+                item.setAttribute('tabindex', '0');
+                item.addEventListener('click', () => openModal(item));
+                item.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(item);
+                    }
+                });
+
+                const img = document.createElement('img');
+                img.loading = 'lazy';
+                img.alt = `精彩瞬间 ${i}`;
+                img.src = `photos/extra/extra-${i}.jpg`;
+                img.onerror = () => item.remove();
+
+                item.appendChild(img);
+                grid.appendChild(item);
+            }
+        }
+
+        initExtraGallery();
+
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        (function initBgm() {
+            const audio = document.getElementById('bgm');
+            const btn = document.getElementById('bgmBtn');
+            const icon = document.getElementById('bgmIcon');
+            const label = document.getElementById('bgmLabel');
+            if (!audio || !btn) return;
+            audio.volume = 0.22;
+
+            function setPlaying(on) {
+                btn.classList.toggle('playing', on);
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                icon.textContent = on ? '🔊' : '🎵';
+                label.textContent = on ? '暂停' : '音乐';
+            }
+
+            btn.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.play().then(() => setPlaying(true)).catch(() => {});
+                } else {
+                    audio.pause();
+                    setPlaying(false);
+                }
+            });
+
+            audio.addEventListener('ended', () => setPlaying(false));
+        })();
+
+        (function initVideoScroll() {
+            const btn = document.getElementById('videoBtn');
+            if (!btn) return;
+
+            function wait(ms) {
+                return new Promise((resolve) => setTimeout(resolve, ms));
+            }
+
+            btn.addEventListener('click', async () => {
+                if (btn.disabled) return;
+                btn.disabled = true;
+                // 隐去按钮内容（避免录屏画面里出现干扰图标/文字）
+                const videoSpans = btn.querySelectorAll('span');
+                const videoIconSpan = videoSpans && videoSpans.length > 0 ? videoSpans[0] : null;
+                const videoTextSpan = videoSpans && videoSpans.length > 1 ? videoSpans[1] : null;
+                // 图标保持显示；只隐藏文本，避免录屏画面干扰
+                if (videoTextSpan) videoTextSpan.style.display = 'none';
+                btn.setAttribute('aria-label', '生成中');
+
+                closeModal();
+
+                // 尽量让背景音乐在“用户点击”后开始，符合浏览器策略
+                const audio = document.getElementById('bgm');
+                const bgmBtn = document.getElementById('bgmBtn');
+                const bgmLabel = document.getElementById('bgmLabel');
+                // 隐去“音乐/暂停”文字，避免录屏里出现干扰信息
+                if (bgmLabel) bgmLabel.style.display = 'none';
+                if (audio && bgmBtn && audio.paused) {
+                    bgmBtn.click();
+                }
+
+                // 从顶部开始更适合录屏成片
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                await wait(650);
+
+                // 调整节奏：滚动更慢、每张图都自动放大停留后关闭
+                const scrollCenterWait = 1700; // 滚动到位等待
+                const modalViewWait = 2170; // 弹窗停留观看时间
+                const betweenWait = 490; // 关闭弹窗到下一张的间隔
+
+                // hero：给一个过场
+                const hero = document.querySelector('.hero');
+                if (hero) {
+                    hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    await wait(8000);
+                }
+
+                // timeline：逐张放大查看
+                const timelinePhotos = Array.from(document.querySelectorAll('.timeline-photo'));
+                for (const el of timelinePhotos) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    await wait(scrollCenterWait);
+                    openModal(el);
+                    await wait(modalViewWait);
+                    closeModal();
+                    await wait(betweenWait);
+                }
+
+                // extra：逐张放大查看
+                const extraTiles = Array.from(document.querySelectorAll('#extraGrid .extra-tile'));
+                for (const el of extraTiles) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    await wait(scrollCenterWait);
+                    openModal(el);
+                    await wait(modalViewWait);
+                    closeModal();
+                    await wait(betweenWait);
+                }
+
+                // ending：收尾停留
+                const ending = document.querySelector('.ending');
+                if (ending) {
+                    ending.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    await wait(2300);
+                }
+
+                btn.disabled = false;
+                // 恢复按钮文案/音乐文字显示
+                if (videoIconSpan) videoIconSpan.style.display = '';
+                if (videoTextSpan) videoTextSpan.style.display = '';
+                btn.removeAttribute('aria-label');
+                if (bgmLabel) bgmLabel.style.display = '';
+            });
+        })();
     </script>
 </body>
 </html>
